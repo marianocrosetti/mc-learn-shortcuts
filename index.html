@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practica Shortcuts</title>
+    <title>Shortcut Practice</title>
     <style>
         * {
             margin: 0;
@@ -51,6 +51,120 @@
             align-items: center;
             justify-content: center;
             padding: 40px 20px;
+        }
+
+        /* Exercise Type Selector */
+        .exercise-type-container {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .exercise-type-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .exercise-type-toggle {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .exercise-type-btn {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 120px;
+        }
+
+        .exercise-type-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .exercise-type-btn.active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-color: #6366f1;
+        }
+
+        .exercise-icon {
+            font-size: 1.5rem;
+        }
+
+        .exercise-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .exercise-desc {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .exercise-type-btn.active .exercise-desc {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Category Selector */
+        .category-container {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .category-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            max-width: 700px;
+        }
+
+        .cat-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #9ca3af;
+            padding: 10px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cat-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .cat-btn.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: #6366f1;
+            color: #fff;
+        }
+
+        .cat-icon {
+            font-size: 1.2rem;
         }
 
         .category-badge {
@@ -223,12 +337,26 @@
         }
 
         .pressed-key {
-            background: #6366f1;
-            color: #fff;
             padding: 8px 15px;
             border-radius: 6px;
             font-size: 0.9rem;
             font-weight: 500;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .pressed-key.correct {
+            background: #22c55e;
+            color: #fff;
+        }
+
+        .pressed-key.wrong {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .pressed-keys.fading .pressed-key {
+            opacity: 0;
+            transform: translateY(-10px);
         }
 
         .result {
@@ -267,24 +395,39 @@
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
             color: #fff;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 1rem;
             transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .btn:hover {
-            background: rgba(255,255,255,0.2);
+        .btn kbd {
+            background: rgba(0,0,0,0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: inherit;
         }
 
-        .btn-primary {
-            background: #6366f1;
-            border-color: #6366f1;
+        .btn-next {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-color: #22c55e;
+            font-weight: 600;
+            padding: 16px 36px;
+            font-size: 1.1rem;
         }
 
-        .btn-primary:hover {
-            background: #4f46e5;
+        .btn-next:hover {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-next kbd {
+            background: rgba(0,0,0,0.2);
         }
 
         .hint-message {
@@ -303,63 +446,68 @@
         .status-message.reveal {
             color: #fbbf24;
         }
-
-        .category-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 30px;
-            max-width: 600px;
-        }
-
-        .cat-btn {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #a0a0a0;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .cat-btn:hover {
-            background: rgba(255,255,255,0.15);
-            color: #fff;
-        }
-
-        .cat-btn.active {
-            background: #6366f1;
-            border-color: #6366f1;
-            color: #fff;
-        }
     </style>
 </head>
 <body>
     <header class="header">
-        <h1>Practica Shortcuts</h1>
+        <h1>Shortcut Practice</h1>
         <div class="stats">
-            <span>Correctos: <span class="stat-value" id="correct-count">0</span></span>
-            <span>Errores: <span class="stat-value" id="error-count">0</span></span>
-            <span>Racha: <span class="stat-value" id="streak-count">0</span></span>
+            <span>Correct: <span class="stat-value" id="correct-count">0</span></span>
+            <span>Errors: <span class="stat-value" id="error-count">0</span></span>
+            <span>Streak: <span class="stat-value" id="streak-count">0</span></span>
         </div>
     </header>
 
-    
     <main class="main-container">
-        <div class="category-selector" id="category-selector">
-            <button class="cat-btn active" data-category="all">Todas</button>
-            <button class="cat-btn" data-category="Prompt">Prompt</button>
-            <button class="cat-btn" data-category="Terminal">Terminal</button>
-            <button class="cat-btn" data-category="Rectangles">Rectangles</button>
-            <button class="cat-btn" data-category="Cambiar App">Cambiar App</button>
-            <button class="cat-btn" data-category="Cursor">Cursor</button>
+        <div class="exercise-type-container">
+            <div class="exercise-type-label">Exercise Type</div>
+            <div class="exercise-type-toggle">
+                <button class="exercise-type-btn active" data-mode="practice">
+                    <span class="exercise-icon">👁</span>
+                    <span class="exercise-name">Practice</span>
+                    <span class="exercise-desc">See the keys</span>
+                </button>
+                <button class="exercise-type-btn" data-mode="test">
+                    <span class="exercise-icon">🎯</span>
+                    <span class="exercise-name">Test</span>
+                    <span class="exercise-desc">3 attempts</span>
+                </button>
+            </div>
         </div>
 
-        <div class="category-badge" id="category-badge">Cargando...</div>
+        <div class="category-container">
+            <div class="category-label">Shortcut Category</div>
+            <div class="category-grid">
+                <button class="cat-btn active" data-category="all">
+                    <span class="cat-icon">⌨️</span>
+                    <span>All</span>
+                </button>
+                <button class="cat-btn" data-category="Prompt">
+                    <span class="cat-icon">📝</span>
+                    <span>Prompt</span>
+                </button>
+                <button class="cat-btn" data-category="Terminal">
+                    <span class="cat-icon">🖥️</span>
+                    <span>Terminal</span>
+                </button>
+                <button class="cat-btn" data-category="Rectangles">
+                    <span class="cat-icon">⬜</span>
+                    <span>Rectangles</span>
+                </button>
+                <button class="cat-btn" data-category="Switch App">
+                    <span class="cat-icon">🔄</span>
+                    <span>Switch App</span>
+                </button>
+                <button class="cat-btn" data-category="Cursor">
+                    <span class="cat-icon">✏️</span>
+                    <span>Cursor</span>
+                </button>
+            </div>
+        </div>
 
-        <div class="prompt" id="prompt">Presiona cualquier tecla para empezar</div>
+        <div class="category-badge" id="category-badge">Loading...</div>
+
+        <div class="prompt" id="prompt">Press any key to start</div>
 
         <div class="ascii-preview" id="ascii-preview">
             <div class="ascii-content" id="ascii-content"></div>
@@ -376,55 +524,56 @@
         <div class="shortcut-display" id="shortcut-display"></div>
 
         <div class="input-area" id="input-area" tabindex="0">
-            Haz clic aquí y presiona el shortcut
+            Click here and press the shortcut
             <div class="pressed-keys" id="pressed-keys"></div>
         </div>
 
         <div class="controls">
-            <button class="btn" onclick="skipShortcut()">Saltar (Esc)</button>
-            <button class="btn btn-primary" onclick="nextShortcut()">Siguiente (Enter)</button>
+            <button class="btn btn-next" onclick="nextShortcut()">
+                <span>Next</span>
+                <kbd>Enter</kbd>
+            </button>
         </div>
     </main>
 
-    
     <div class="result" id="result" style="display: none;"></div>
 
     <script>
         const shortcuts = [
-            // Prompt - Navegación de texto
+            // Prompt - Text navigation
             {
                 category: "Prompt",
-                name: "Ir al principio de linea",
+                name: "Go to beginning of line",
                 keys: ["Command", "ArrowLeft"],
                 animation: "cursorToStart"
             },
             {
                 category: "Prompt",
-                name: "Ir al final de linea",
+                name: "Go to end of line",
                 keys: ["Command", "ArrowRight"],
                 animation: "cursorToEnd"
             },
             {
                 category: "Prompt",
-                name: "Ir al principio del documento",
+                name: "Go to beginning of document",
                 keys: ["Command", "ArrowUp"],
                 animation: "cursorToDocStart"
             },
             {
                 category: "Prompt",
-                name: "Ir al final del documento",
+                name: "Go to end of document",
                 keys: ["Command", "ArrowDown"],
                 animation: "cursorToDocEnd"
             },
             {
                 category: "Prompt",
-                name: "Moverse un token a la derecha",
+                name: "Move one token right",
                 keys: ["Option", "ArrowRight"],
                 animation: "tokenRight"
             },
             {
                 category: "Prompt",
-                name: "Moverse un token a la izquierda",
+                name: "Move one token left",
                 keys: ["Option", "ArrowLeft"],
                 animation: "tokenLeft"
             },
@@ -458,125 +607,125 @@
             // Rectangles
             {
                 category: "Rectangles",
-                name: "Maximizar en mitad izquierda",
+                name: "Snap to left half",
                 keys: ["Control", "Option", "ArrowLeft"],
                 animation: "halfLeft"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar en mitad derecha",
+                name: "Snap to right half",
                 keys: ["Control", "Option", "ArrowRight"],
                 animation: "halfRight"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar en mitad superior",
+                name: "Snap to top half",
                 keys: ["Control", "Option", "ArrowUp"],
                 animation: "halfTop"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar en mitad inferior",
+                name: "Snap to bottom half",
                 keys: ["Control", "Option", "ArrowDown"],
                 animation: "halfBottom"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar esquina superior izquierda",
+                name: "Snap to top-left corner",
                 keys: ["Control", "Option", "i"],
                 animation: "cornerTopLeft"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar esquina superior derecha",
+                name: "Snap to top-right corner",
                 keys: ["Control", "Option", "o"],
                 animation: "cornerTopRight"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar esquina inferior izquierda",
+                name: "Snap to bottom-left corner",
                 keys: ["Control", "Option", "k"],
                 animation: "cornerBottomLeft"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar esquina inferior derecha",
+                name: "Snap to bottom-right corner",
                 keys: ["Control", "Option", "l"],
                 animation: "cornerBottomRight"
             },
             {
                 category: "Rectangles",
-                name: "Maximizar ventana",
+                name: "Maximize window",
                 keys: ["Control", "Option", "Enter"],
                 animation: "maximize"
             },
             {
                 category: "Rectangles",
-                name: "Cambiar de display (izquierda)",
+                name: "Move to display left",
                 keys: ["Control", "Option", "Command", "ArrowLeft"],
                 animation: "displayLeft"
             },
             {
                 category: "Rectangles",
-                name: "Cambiar de display (derecha)",
+                name: "Move to display right",
                 keys: ["Control", "Option", "Command", "ArrowRight"],
                 animation: "displayRight"
             },
 
-            // Cambiar app
+            // Switch App
             {
-                category: "Cambiar App",
-                name: "Cambiar pestaña izquierda",
+                category: "Switch App",
+                name: "Switch tab left",
                 keys: ["Option", "Command", "ArrowLeft"],
                 animation: "tabLeft"
             },
             {
-                category: "Cambiar App",
-                name: "Cambiar pestaña derecha",
+                category: "Switch App",
+                name: "Switch tab right",
                 keys: ["Option", "Command", "ArrowRight"],
                 animation: "tabRight"
             },
             {
-                category: "Cambiar App",
-                name: "Cambiar de aplicación",
+                category: "Switch App",
+                name: "Switch application",
                 keys: ["Command", "Tab"],
                 animation: "appSwitch"
             },
             {
-                category: "Cambiar App",
-                name: "Cambiar ventana misma aplicación",
+                category: "Switch App",
+                name: "Switch window (same app)",
                 keys: ["Command", "`"],
                 animation: "windowSwitch"
             },
 
-            // Cursor - Operaciones de línea
+            // Cursor - Editor operations
             {
                 category: "Cursor",
-                name: "Seleccionar todo",
+                name: "Select all",
                 keys: ["Command", "a"],
                 animation: "selectAll"
             },
             {
                 category: "Cursor",
-                name: "Mover linea arriba",
+                name: "Move line up",
                 keys: ["Option", "ArrowUp"],
                 animation: "lineUp"
             },
             {
                 category: "Cursor",
-                name: "Mover linea abajo",
+                name: "Move line down",
                 keys: ["Option", "ArrowDown"],
                 animation: "lineDown"
             },
             {
                 category: "Cursor",
-                name: "Duplicar linea abajo",
+                name: "Duplicate line down",
                 keys: ["Option", "Shift", "ArrowDown"],
                 animation: "duplicateDown"
             },
             {
                 category: "Cursor",
-                name: "Duplicar linea arriba",
+                name: "Duplicate line up",
                 keys: ["Option", "Shift", "ArrowUp"],
                 animation: "duplicateUp"
             },
@@ -588,31 +737,31 @@
             },
             {
                 category: "Cursor",
-                name: "Buscar archivos",
+                name: "Search files",
                 keys: ["Command", "p"],
                 animation: "searchFiles"
             },
             {
                 category: "Cursor",
-                name: "Buscar en archivos",
+                name: "Search in files",
                 keys: ["Command", "Shift", "f"],
                 animation: "searchInFiles"
             },
             {
                 category: "Cursor",
-                name: "Abrir/Cerrar panel izquierdo",
+                name: "Toggle left panel",
                 keys: ["Command", "b"],
                 animation: "toggleLeftPanel"
             },
             {
                 category: "Cursor",
-                name: "Abrir/Cerrar panel derecho",
+                name: "Toggle right panel",
                 keys: ["Command", "Option", "b"],
                 animation: "toggleRightPanel"
             },
             {
                 category: "Cursor",
-                name: "Abrir/Cerrar panel de abajo",
+                name: "Toggle bottom panel",
                 keys: ["Command", "j"],
                 animation: "toggleBottomPanel"
             },
@@ -642,285 +791,285 @@
             },
         ];
 
-        // ASCII Animations - con indicadores (1) y (2)
+        // ASCII Animations
         const animations = {
             cursorToStart: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst hello = "world";\n               <span class="ascii-cursor">│</span>',
-                    '<span class="step-indicator">(2) Después</span>\nconst hello = "world";\n<span class="ascii-cursor">│</span>',
+                    '<span class="step-indicator">(1) Before</span>\nconst hello = "world";\n               <span class="ascii-cursor">|</span>',
+                    '<span class="step-indicator">(2) After</span>\nconst hello = "world";\n<span class="ascii-cursor">|</span>',
                 ],
                 interval: 1200
             },
             cursorToEnd: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n<span class="ascii-cursor">│</span>const hello = "world";',
-                    '<span class="step-indicator">(2) Después</span>\nconst hello = "world";<span class="ascii-cursor">│</span>',
+                    '<span class="step-indicator">(1) Before</span>\n<span class="ascii-cursor">|</span>const hello = "world";',
+                    '<span class="step-indicator">(2) After</span>\nconst hello = "world";<span class="ascii-cursor">|</span>',
                 ],
                 interval: 1200
             },
             cursorToDocStart: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nline 1: import React\nline 2: import axios\nline 3: const App\n<span class="ascii-cursor">│</span>line 4: return null',
-                    '<span class="step-indicator">(2) Después</span>\n<span class="ascii-cursor">│</span>line 1: import React\nline 2: import axios\nline 3: const App\nline 4: return null',
+                    '<span class="step-indicator">(1) Before</span>\nline 1: import React\nline 2: import axios\nline 3: const App\n<span class="ascii-cursor">|</span>line 4: return null',
+                    '<span class="step-indicator">(2) After</span>\n<span class="ascii-cursor">|</span>line 1: import React\nline 2: import axios\nline 3: const App\nline 4: return null',
                 ],
                 interval: 1200
             },
             cursorToDocEnd: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n<span class="ascii-cursor">│</span>line 1: import React\nline 2: import axios\nline 3: const App\nline 4: export App',
-                    '<span class="step-indicator">(2) Después</span>\nline 1: import React\nline 2: import axios\nline 3: const App\nline 4: export App<span class="ascii-cursor">│</span>',
+                    '<span class="step-indicator">(1) Before</span>\n<span class="ascii-cursor">|</span>line 1: import React\nline 2: import axios\nline 3: const App\nline 4: export App',
+                    '<span class="step-indicator">(2) After</span>\nline 1: import React\nline 2: import axios\nline 3: const App\nline 4: export App<span class="ascii-cursor">|</span>',
                 ],
                 interval: 1200
             },
             tokenRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst<span class="ascii-cursor">│</span> myVariable = getValue();',
-                    '<span class="step-indicator">(2) Después</span>\nconst myVariable<span class="ascii-cursor">│</span> = getValue();',
+                    '<span class="step-indicator">(1) Before</span>\nconst<span class="ascii-cursor">|</span> myVariable = getValue();',
+                    '<span class="step-indicator">(2) After</span>\nconst myVariable<span class="ascii-cursor">|</span> = getValue();',
                 ],
                 interval: 1200
             },
             tokenLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst myVariable<span class="ascii-cursor">│</span> = getValue();',
-                    '<span class="step-indicator">(2) Después</span>\nconst<span class="ascii-cursor">│</span> myVariable = getValue();',
+                    '<span class="step-indicator">(1) Before</span>\nconst myVariable<span class="ascii-cursor">|</span> = getValue();',
+                    '<span class="step-indicator">(2) After</span>\nconst<span class="ascii-cursor">|</span> myVariable = getValue();',
                 ],
                 interval: 1200
             },
             splitVertical: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌──────────────────┐\n│                  │\n│     Terminal     │\n│                  │\n└──────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────────┐\n│        │         │\n│Terminal│Terminal │\n│        │         │\n└──────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+------------------+\n|                  |\n|     Terminal     |\n|                  |\n+------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+------------------+\n|        |         |\n|Terminal|Terminal |\n|        |         |\n+------------------+',
                 ],
                 interval: 1200
             },
             splitHorizontal: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌──────────────────┐\n│                  │\n│     Terminal     │\n│                  │\n└──────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────────┐\n│     Terminal     │\n├──────────────────┤\n│     Terminal     │\n└──────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+------------------+\n|                  |\n|     Terminal     |\n|                  |\n+------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+------------------+\n|     Terminal     |\n+------------------+\n|     Terminal     |\n+------------------+',
                 ],
                 interval: 1200
             },
             fullscreen: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n  ┌─────────┐\n  │ Terminal│\n  └─────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────┐\n│                 │\n│    Terminal     │\n│                 │\n└─────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n  +---------+\n  | Terminal|\n  +---------+',
+                    '<span class="step-indicator">(2) After</span>\n+-----------------+\n|                 |\n|    Terminal     |\n|                 |\n+-----------------+',
                 ],
                 interval: 1200
             },
             maximizePane: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌────┬────┬────┐\n│ A  │<span class="ascii-highlight"> B </span>│ C  │\n├────┴────┴────┤\n│      D       │\n└──────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────┐\n│              │\n│      B       │\n│              │\n└──────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+----+----+----+\n| A  |<span class="ascii-highlight"> B </span>| C  |\n+----+----+----+\n|      D       |\n+--------------+',
+                    '<span class="step-indicator">(2) After</span>\n+--------------+\n|              |\n|      B       |\n|              |\n+--------------+',
                 ],
                 interval: 1200
             },
             halfLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n        ┌────┐\n        │ App│\n        └────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌────────┐\n│        │\n│  App   │\n│        │\n└────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n        +----+\n        | App|\n        +----+',
+                    '<span class="step-indicator">(2) After</span>\n+--------+\n|        |\n|  App   |\n|        |\n+--------+',
                 ],
                 interval: 1200
             },
             halfRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌────┐\n│ App│\n└────┘',
-                    '<span class="step-indicator">(2) Después</span>\n        ┌────────┐\n        │        │\n        │  App   │\n        │        │\n        └────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+----+\n| App|\n+----+',
+                    '<span class="step-indicator">(2) After</span>\n        +--------+\n        |        |\n        |  App   |\n        |        |\n        +--------+',
                 ],
                 interval: 1200
             },
             halfTop: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n\n   ┌────┐\n   │App │\n   └────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────┐\n│     App      │\n└──────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n\n   +----+\n   |App |\n   +----+',
+                    '<span class="step-indicator">(2) After</span>\n+--------------+\n|     App      |\n+--------------+',
                 ],
                 interval: 1200
             },
             halfBottom: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n   ┌────┐\n   │App │\n   └────┘',
-                    '<span class="step-indicator">(2) Después</span>\n\n┌──────────────┐\n│     App      │\n└──────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n   +----+\n   |App |\n   +----+',
+                    '<span class="step-indicator">(2) After</span>\n\n+--------------+\n|     App      |\n+--------------+',
                 ],
                 interval: 1200
             },
             cornerTopLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n        ┌───┐\n        │App│\n        └───┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌───────┐\n│  App  │\n└───────┘',
+                    '<span class="step-indicator">(1) Before</span>\n        +---+\n        |App|\n        +---+',
+                    '<span class="step-indicator">(2) After</span>\n+-------+\n|  App  |\n+-------+',
                 ],
                 interval: 1200
             },
             cornerTopRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌───┐\n│App│\n└───┘',
-                    '<span class="step-indicator">(2) Después</span>\n        ┌───────┐\n        │  App  │\n        └───────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+---+\n|App|\n+---+',
+                    '<span class="step-indicator">(2) After</span>\n        +-------+\n        |  App  |\n        +-------+',
                 ],
                 interval: 1200
             },
             cornerBottomLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n        ┌───┐\n        │App│\n        └───┘',
-                    '<span class="step-indicator">(2) Después</span>\n\n┌───────┐\n│  App  │\n└───────┘',
+                    '<span class="step-indicator">(1) Before</span>\n        +---+\n        |App|\n        +---+',
+                    '<span class="step-indicator">(2) After</span>\n\n+-------+\n|  App  |\n+-------+',
                 ],
                 interval: 1200
             },
             cornerBottomRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌───┐\n│App│\n└───┘',
-                    '<span class="step-indicator">(2) Después</span>\n\n        ┌───────┐\n        │  App  │\n        └───────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+---+\n|App|\n+---+',
+                    '<span class="step-indicator">(2) After</span>\n\n        +-------+\n        |  App  |\n        +-------+',
                 ],
                 interval: 1200
             },
             maximize: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n      ┌───┐\n      │App│\n      └───┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────┐\n│                 │\n│       App       │\n│                 │\n└─────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n      +---+\n      |App|\n      +---+',
+                    '<span class="step-indicator">(2) After</span>\n+-----------------+\n|                 |\n|       App       |\n|                 |\n+-----------------+',
                 ],
                 interval: 1200
             },
             displayLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n╔═══╗   ╔═══╗\n║   ║   ║<span class="ascii-highlight">App</span>║\n╚═══╝   ╚═══╝\n  1       2',
-                    '<span class="step-indicator">(2) Después</span>\n╔═══╗   ╔═══╗\n║<span class="ascii-highlight">App</span>║ ← ║   ║\n╚═══╝   ╚═══╝\n  1       2',
+                    '<span class="step-indicator">(1) Before</span>\n+===+   +===+\n|   |   |<span class="ascii-highlight">App</span>|\n+===+   +===+\n  1       2',
+                    '<span class="step-indicator">(2) After</span>\n+===+   +===+\n|<span class="ascii-highlight">App</span>| < |   |\n+===+   +===+\n  1       2',
                 ],
                 interval: 1200
             },
             displayRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n╔═══╗   ╔═══╗\n║<span class="ascii-highlight">App</span>║   ║   ║\n╚═══╝   ╚═══╝\n  1       2',
-                    '<span class="step-indicator">(2) Después</span>\n╔═══╗   ╔═══╗\n║   ║ → ║<span class="ascii-highlight">App</span>║\n╚═══╝   ╚═══╝\n  1       2',
+                    '<span class="step-indicator">(1) Before</span>\n+===+   +===+\n|<span class="ascii-highlight">App</span>|   |   |\n+===+   +===+\n  1       2',
+                    '<span class="step-indicator">(2) After</span>\n+===+   +===+\n|   | > |<span class="ascii-highlight">App</span>|\n+===+   +===+\n  1       2',
                 ],
                 interval: 1200
             },
             tabLeft: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌────┬────┬────┐\n│Tab1│Tab2│<span class="ascii-highlight">Tab3</span>│\n└────┴────┴────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌────┬────┬────┐\n│Tab1│<span class="ascii-highlight">Tab2</span>│Tab3│\n└────┴────┴────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+----+----+----+\n|Tab1|Tab2|<span class="ascii-highlight">Tab3</span>|\n+----+----+----+',
+                    '<span class="step-indicator">(2) After</span>\n+----+----+----+\n|Tab1|<span class="ascii-highlight">Tab2</span>|Tab3|\n+----+----+----+',
                 ],
                 interval: 1200
             },
             tabRight: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌────┬────┬────┐\n│<span class="ascii-highlight">Tab1</span>│Tab2│Tab3│\n└────┴────┴────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌────┬────┬────┐\n│Tab1│<span class="ascii-highlight">Tab2</span>│Tab3│\n└────┴────┴────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+----+----+----+\n|<span class="ascii-highlight">Tab1</span>|Tab2|Tab3|\n+----+----+----+',
+                    '<span class="step-indicator">(2) After</span>\n+----+----+----+\n|Tab1|<span class="ascii-highlight">Tab2</span>|Tab3|\n+----+----+----+',
                 ],
                 interval: 1200
             },
             appSwitch: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌─────────────────────┐\n│ <span class="ascii-highlight">Safari</span>  Chrome  Slack │\n└─────────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────────┐\n│ Safari  <span class="ascii-highlight">Chrome</span>  Slack │\n└─────────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+---------------------+\n| <span class="ascii-highlight">Safari</span>  Chrome  Slack |\n+---------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+---------------------+\n| Safari  <span class="ascii-highlight">Chrome</span>  Slack |\n+---------------------+',
                 ],
                 interval: 1200
             },
             windowSwitch: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nChrome:\n┌─<span class="ascii-highlight">Window 1</span>─┐\n└──────────┘\n┌─Window 2─┐\n└──────────┘',
-                    '<span class="step-indicator">(2) Después</span>\nChrome:\n┌─Window 1─┐\n└──────────┘\n┌─<span class="ascii-highlight">Window 2</span>─┐\n└──────────┘',
+                    '<span class="step-indicator">(1) Before</span>\nChrome:\n+-<span class="ascii-highlight">Window 1</span>-+\n+----------+\n+-Window 2-+\n+----------+',
+                    '<span class="step-indicator">(2) After</span>\nChrome:\n+-Window 1-+\n+----------+\n+-<span class="ascii-highlight">Window 2</span>-+\n+----------+',
                 ],
                 interval: 1200
             },
             selectAll: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst a = 1;\nconst b = 2;\nconst c = 3;',
-                    '<span class="step-indicator">(2) Después</span>\n<span class="ascii-selection">const a = 1;\nconst b = 2;\nconst c = 3;</span>',
+                    '<span class="step-indicator">(1) Before</span>\nconst a = 1;\nconst b = 2;\nconst c = 3;',
+                    '<span class="step-indicator">(2) After</span>\n<span class="ascii-selection">const a = 1;\nconst b = 2;\nconst c = 3;</span>',
                 ],
                 interval: 1200
             },
             lineUp: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
-                    '<span class="step-indicator">(2) Después</span>\n<span class="ascii-highlight">const b = 2;</span>\nconst a = 1;\nconst c = 3;',
+                    '<span class="step-indicator">(1) Before</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
+                    '<span class="step-indicator">(2) After</span>\n<span class="ascii-highlight">const b = 2;</span>\nconst a = 1;\nconst c = 3;',
                 ],
                 interval: 1200
             },
             lineDown: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
-                    '<span class="step-indicator">(2) Después</span>\nconst a = 1;\nconst c = 3;\n<span class="ascii-highlight">const b = 2;</span>',
+                    '<span class="step-indicator">(1) Before</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
+                    '<span class="step-indicator">(2) After</span>\nconst a = 1;\nconst c = 3;\n<span class="ascii-highlight">const b = 2;</span>',
                 ],
                 interval: 1200
             },
             duplicateDown: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
-                    '<span class="step-indicator">(2) Después</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst b = 2;\nconst c = 3;',
+                    '<span class="step-indicator">(1) Before</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
+                    '<span class="step-indicator">(2) After</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst b = 2;\nconst c = 3;',
                 ],
                 interval: 1200
             },
             duplicateUp: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
-                    '<span class="step-indicator">(2) Después</span>\nconst a = 1;\nconst b = 2;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
+                    '<span class="step-indicator">(1) Before</span>\nconst a = 1;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
+                    '<span class="step-indicator">(2) After</span>\nconst a = 1;\nconst b = 2;\n<span class="ascii-highlight">const b = 2;</span>\nconst c = 3;',
                 ],
                 interval: 1200
             },
             commandPalette: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌──────────────────┐\n│                  │\n│    [Editor]      │\n│                  │\n└──────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────────┐\n│ <span class="ascii-highlight">&gt; _              </span>│\n│    [Editor]      │\n│                  │\n└──────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+------------------+\n|                  |\n|    [Editor]      |\n|                  |\n+------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+------------------+\n| <span class="ascii-highlight">> _              </span>|\n|    [Editor]      |\n|                  |\n+------------------+',
                 ],
                 interval: 1200
             },
             searchFiles: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌──────────────────┐\n│                  │\n│    [Editor]      │\n│                  │\n└──────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────────┐\n│ <span class="ascii-highlight">🔍 Search files...</span>│\n│  index.ts        │\n│  app.tsx         │\n└──────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+------------------+\n|                  |\n|    [Editor]      |\n|                  |\n+------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+------------------+\n| <span class="ascii-highlight">Search files... </span>|\n|  index.ts        |\n|  app.tsx         |\n+------------------+',
                 ],
                 interval: 1200
             },
             searchInFiles: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌──────────────────┐\n│    [Editor]      │\n└──────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌──────────────────┐\n│ <span class="ascii-highlight">Search: _        </span>│\n│ Results:         │\n│  file1.ts:12     │\n└──────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+------------------+\n|    [Editor]      |\n+------------------+',
+                    '<span class="step-indicator">(2) After</span>\n+------------------+\n| <span class="ascii-highlight">Search: _        </span>|\n| Results:         |\n|  file1.ts:12     |\n+------------------+',
                 ],
                 interval: 1200
             },
             toggleLeftPanel: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌───┬─────────────┐\n│ F │             │\n│ i │   Editor    │\n│ l │             │\n│ e │             │\n└───┴─────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────┐\n│                 │\n│     Editor      │\n│                 │\n│                 │\n└─────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+---+-------------+\n| F |             |\n| i |   Editor    |\n| l |             |\n| e |             |\n+---+-------------+',
+                    '<span class="step-indicator">(2) After</span>\n+-----------------+\n|                 |\n|     Editor      |\n|                 |\n|                 |\n+-----------------+',
                 ],
                 interval: 1200
             },
             toggleRightPanel: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌─────────────┬───┐\n│             │ O │\n│   Editor    │ u │\n│             │ t │\n└─────────────┴───┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────┐\n│                 │\n│     Editor      │\n│                 │\n└─────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+-------------+---+\n|             | O |\n|   Editor    | u |\n|             | t |\n+-------------+---+',
+                    '<span class="step-indicator">(2) After</span>\n+-----------------+\n|                 |\n|     Editor      |\n|                 |\n+-----------------+',
                 ],
                 interval: 1200
             },
             toggleBottomPanel: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n┌─────────────────┐\n│     Editor      │\n├─────────────────┤\n│    Terminal     │\n└─────────────────┘',
-                    '<span class="step-indicator">(2) Después</span>\n┌─────────────────┐\n│                 │\n│     Editor      │\n│                 │\n└─────────────────┘',
+                    '<span class="step-indicator">(1) Before</span>\n+-----------------+\n|     Editor      |\n+-----------------+\n|    Terminal     |\n+-----------------+',
+                    '<span class="step-indicator">(2) After</span>\n+-----------------+\n|                 |\n|     Editor      |\n|                 |\n+-----------------+',
                 ],
                 interval: 1200
             },
             zoomIn: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\nconst x = 1;',
-                    '<span class="step-indicator">(2) Después</span>\n<span style="font-size:1.4em">const x = 1;</span>',
+                    '<span class="step-indicator">(1) Before</span>\nconst x = 1;',
+                    '<span class="step-indicator">(2) After</span>\n<span style="font-size:1.4em">const x = 1;</span>',
                 ],
                 interval: 1200
             },
             zoomOut: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n<span style="font-size:1.4em">const x = 1;</span>',
-                    '<span class="step-indicator">(2) Después</span>\nconst x = 1;',
+                    '<span class="step-indicator">(1) Before</span>\n<span style="font-size:1.4em">const x = 1;</span>',
+                    '<span class="step-indicator">(2) After</span>\nconst x = 1;',
                 ],
                 interval: 1200
             },
             zoomReset: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n<span style="font-size:1.6em">x = 1</span>',
-                    '<span class="step-indicator">(2) Después</span>\nconst x = 1;',
+                    '<span class="step-indicator">(1) Before</span>\n<span style="font-size:1.6em">x = 1</span>',
+                    '<span class="step-indicator">(2) After</span>\nconst x = 1;',
                 ],
                 interval: 1200
             },
             debug: {
                 frames: [
-                    '<span class="step-indicator">(1) Antes</span>\n  const x = 1;\n  const y = 2;\n  return x + y;',
-                    '<span class="step-indicator">(2) Después</span>\n<span class="ascii-highlight">▶</span> const x = 1;\n  const y = 2;\n  return x + y;',
+                    '<span class="step-indicator">(1) Before</span>\n  const x = 1;\n  const y = 2;\n  return x + y;',
+                    '<span class="step-indicator">(2) After</span>\n<span class="ascii-highlight">></span> const x = 1;\n  const y = 2;\n  return x + y;',
                 ],
                 interval: 1200
             },
@@ -930,23 +1079,24 @@
         let stats = { correct: 0, errors: 0, streak: 0 };
         let pressedKeys = new Set();
         let selectedCategory = 'all';
+        let mode = 'practice'; // 'practice' or 'test'
         let attempts = 0;
         let maxAttempts = 3;
         let revealed = false;
         let animationInterval = null;
 
         const keyDisplayMap = {
-            'ArrowLeft': '←',
-            'ArrowRight': '→',
-            'ArrowUp': '↑',
-            'ArrowDown': '↓',
-            'Arrow': '↑↓←→',
-            'Enter': '↵',
-            'Tab': '⇥',
-            'Shift': '⇧',
-            'Control': '⌃',
-            'Option': '⌥',
-            'Command': '⌘',
+            'ArrowLeft': '\u2190',
+            'ArrowRight': '\u2192',
+            'ArrowUp': '\u2191',
+            'ArrowDown': '\u2193',
+            'Arrow': '\u2191\u2193\u2190\u2192',
+            'Enter': '\u21B5',
+            'Tab': '\u21E5',
+            'Shift': '\u21E7',
+            'Control': '\u2303',
+            'Option': '\u2325',
+            'Command': '\u2318',
             'Escape': 'Esc',
             ' ': 'Space',
             '`': '`',
@@ -958,6 +1108,7 @@
 
         function init() {
             setupCategoryButtons();
+            setupModeButtons();
             nextShortcut();
 
             document.getElementById('input-area').addEventListener('keydown', handleKeyDown);
@@ -977,6 +1128,18 @@
             });
         }
 
+        function setupModeButtons() {
+            const buttons = document.querySelectorAll('.exercise-type-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    mode = btn.dataset.mode;
+                    nextShortcut();
+                });
+            });
+        }
+
         function getFilteredShortcuts() {
             if (selectedCategory === 'all') {
                 return shortcuts;
@@ -991,7 +1154,7 @@
 
             const anim = animations[animationName];
             if (!anim) {
-                document.getElementById('ascii-content').innerHTML = '🎯';
+                document.getElementById('ascii-content').innerHTML = 'Target';
                 return;
             }
 
@@ -1018,7 +1181,6 @@
 
             document.getElementById('category-badge').textContent = currentShortcut.category;
             document.getElementById('prompt').textContent = currentShortcut.name;
-            document.getElementById('shortcut-display').innerHTML = '';
             document.getElementById('status-message').textContent = '';
             document.getElementById('status-message').className = 'status-message';
 
@@ -1027,6 +1189,19 @@
             dots.forEach(dot => {
                 dot.className = 'attempt-dot';
             });
+
+            // Show/hide attempts based on mode
+            document.getElementById('attempts').style.display = mode === 'test' ? 'flex' : 'none';
+
+            // Show keys in practice mode, hide in test mode
+            const display = document.getElementById('shortcut-display');
+            if (mode === 'practice') {
+                display.innerHTML = currentShortcut.keys.map(key =>
+                    `<div class="key">${displayKey(key)}</div>`
+                ).join('');
+            } else {
+                display.innerHTML = '';
+            }
 
             // Play animation
             playAnimation(currentShortcut.animation);
@@ -1045,18 +1220,23 @@
             return e.key;
         }
 
+        let wrongTimeout = null;
+
         function handleKeyDown(e) {
             e.preventDefault();
             const key = normalizeKey(e);
             pressedKeys.add(key);
             updatePressedKeysDisplay();
+
+            // Check immediately if this key is wrong
+            checkForWrongKey();
         }
 
         function handleKeyUp(e) {
             const key = normalizeKey(e);
 
-            // Check when releasing keys
-            if (pressedKeys.size > 0) {
+            // Check for correct combo when releasing keys
+            if (pressedKeys.size > 0 && !wrongTimeout) {
                 checkShortcut();
             }
 
@@ -1066,23 +1246,102 @@
             }
         }
 
+        function checkForWrongKey() {
+            if (!currentShortcut) return;
+
+            const requiredKeys = currentShortcut.keys.map(k => k.toLowerCase());
+            const pressed = [...pressedKeys].map(k => k.toLowerCase());
+
+            // Check if any pressed key is NOT in the required keys
+            const hasWrongKey = pressed.some(p => {
+                // Handle arrow keys specially
+                if (p.startsWith('arrow')) {
+                    return !requiredKeys.some(r => r.startsWith('arrow') || r === 'arrow');
+                }
+                return !requiredKeys.includes(p);
+            });
+
+            if (hasWrongKey) {
+                showWrongAttempt();
+            }
+        }
+
+        function showWrongAttempt() {
+            const inputArea = document.getElementById('input-area');
+            const pressedKeysEl = document.getElementById('pressed-keys');
+
+            inputArea.classList.add('wrong');
+
+            // Mark attempt as used in test mode
+            let shouldReveal = false;
+            if (mode === 'test' && !revealed) {
+                attempts++;
+                const dots = document.querySelectorAll('.attempt-dot');
+                if (attempts <= maxAttempts) {
+                    dots[attempts - 1].classList.add('used');
+                }
+
+                if (attempts >= maxAttempts) {
+                    shouldReveal = true;
+                }
+            }
+
+            // Start fade out animation
+            if (wrongTimeout) clearTimeout(wrongTimeout);
+
+            // Add fading class to trigger CSS transition
+            setTimeout(() => {
+                pressedKeysEl.classList.add('fading');
+            }, 500);
+
+            // Clear after fade completes (500ms delay + 1500ms fade)
+            wrongTimeout = setTimeout(() => {
+                pressedKeys.clear();
+                pressedKeysEl.innerHTML = '';
+                pressedKeysEl.classList.remove('fading');
+                inputArea.classList.remove('wrong');
+                wrongTimeout = null;
+
+                // Reveal answer after fade completes
+                if (shouldReveal) {
+                    revealAnswer();
+                }
+            }, 2100);
+        }
+
         function handleGlobalKeyDown(e) {
-            if (e.key === 'Escape') {
-                skipShortcut();
-            } else if (e.key === 'Enter' && !e.metaKey && document.activeElement !== document.getElementById('input-area')) {
+            if (e.key === 'Enter' && !e.metaKey && document.activeElement !== document.getElementById('input-area')) {
                 nextShortcut();
             }
         }
 
         function updatePressedKeysDisplay() {
             const container = document.getElementById('pressed-keys');
-            container.innerHTML = [...pressedKeys].map(key =>
-                `<span class="pressed-key">${displayKey(key)}</span>`
-            ).join('');
+            if (!currentShortcut) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const requiredKeys = currentShortcut.keys.map(k => k.toLowerCase());
+
+            container.innerHTML = [...pressedKeys].map(key => {
+                const keyLower = key.toLowerCase();
+                let isCorrect = false;
+
+                // Check if this key is in the required keys
+                if (keyLower.startsWith('arrow')) {
+                    isCorrect = requiredKeys.some(r => r.startsWith('arrow') || r === 'arrow');
+                } else {
+                    isCorrect = requiredKeys.includes(keyLower);
+                }
+
+                const className = isCorrect ? 'correct' : 'wrong';
+                return `<span class="pressed-key ${className}">${displayKey(key)}</span>`;
+            }).join('');
         }
 
         function checkShortcut() {
-            if (!currentShortcut || revealed) return;
+            if (!currentShortcut) return;
 
             const requiredKeys = currentShortcut.keys.map(k => k.toLowerCase());
             const pressed = [...pressedKeys].map(k => k.toLowerCase());
@@ -1095,13 +1354,10 @@
             const inputArea = document.getElementById('input-area');
 
             if (isMatch) {
-                if (revealed) {
-                    // Was in reveal mode, now correct
-                    showResult(true);
-                    setTimeout(nextShortcut, 800);
-                } else {
-                    // Got it right within attempts
-                    showResult(true);
+                // Correct!
+                showResult(true);
+
+                if (!revealed) {
                     stats.correct++;
                     stats.streak++;
                     updateStats();
@@ -1113,11 +1369,11 @@
                             dot.classList.add('success');
                         }
                     });
-
-                    setTimeout(nextShortcut, 800);
                 }
-            } else if (!revealed) {
-                // Wrong attempt
+
+                setTimeout(nextShortcut, 800);
+            } else if (!revealed && mode === 'test') {
+                // Wrong attempt (only in test mode)
                 attempts++;
                 const dots = document.querySelectorAll('.attempt-dot');
                 if (attempts <= maxAttempts) {
@@ -1140,7 +1396,7 @@
             stats.streak = 0;
             updateStats();
 
-            document.getElementById('status-message').textContent = 'Ahora hacelo bien:';
+            document.getElementById('status-message').textContent = 'Now do it correctly:';
             document.getElementById('status-message').className = 'status-message reveal';
 
             const display = document.getElementById('shortcut-display');
@@ -1151,18 +1407,12 @@
 
         function showResult(success) {
             const result = document.getElementById('result');
-            result.textContent = success ? '¡Correcto!' : '¡Incorrecto!';
+            result.textContent = success ? 'Correct!' : 'Wrong!';
             result.className = 'result ' + (success ? 'success' : 'error');
             result.style.display = 'block';
             setTimeout(() => {
                 result.style.display = 'none';
             }, 700);
-        }
-
-        function skipShortcut() {
-            stats.streak = 0;
-            updateStats();
-            nextShortcut();
         }
 
         function updateStats() {
